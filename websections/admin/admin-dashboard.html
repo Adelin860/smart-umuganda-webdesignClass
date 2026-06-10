@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartUmuganda — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../css/admin/dashbaord.css">
+</head>
+<body>
+
+<!-- Noise overlay -->
+<div class="noise"></div>
+
+<!-- ── SIDEBAR ─────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a class="nav-logo" href="index.html">
+      <i class="fa-solid fa-city"></i>
+      Smart<span>Umuganda</span>
+    </a>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-section-label">Overview</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-view="dashboard">
+      <i class="fa-solid fa-gauge-high"></i> Dashboard
+    </a>
+    <a href="#" class="nav-item" data-view="reports">
+      <i class="fa-solid fa-triangle-exclamation"></i> Reports
+      <span class="nav-badge">12</span>
+    </a>
+    <a href="#" class="nav-item" data-view="map">
+      <i class="fa-solid fa-map-location-dot"></i> Map View
+    </a>
+  </nav>
+
+  <div class="sidebar-section-label">Manage</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item" data-view="teams">
+      <i class="fa-solid fa-people-group"></i> Repair Teams
+    </a>
+    <a href="#" class="nav-item" data-view="districts">
+      <i class="fa-solid fa-building-columns"></i> Districts
+    </a>
+    <a href="#" class="nav-item" data-view="settings">
+      <i class="fa-solid fa-sliders"></i> Settings
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="admin-avatar">
+      <div class="avatar-ring">
+        <i class="fa-solid fa-user-shield"></i>
+      </div>
+      <div class="avatar-info">
+        <span class="avatar-name">Admin Officer</span>
+        <span class="avatar-role">City of Kigali</span>
+      </div>
+    </div>
+    <a href="index.html" class="btn-signout">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    </a>
+  </div>
+</aside>
+
+<!-- Sidebar overlay for mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ── MAIN CONTENT ────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="page-title-wrap">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="page-date" id="currentDate"></span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="topbar-btn notif-btn" aria-label="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <a href="form.html" class="btn-new-report">
+        <i class="fa-solid fa-plus"></i>
+        <span>New Report</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Scrollable content area -->
+  <div class="content">
+
+    <!-- ── KPI CARDS ──────────────────────────────────────── -->
+    <div class="kpi-grid">
+
+      <div class="kpi-card kpi-total">
+        <div class="kpi-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Total Reports</span>
+          <span class="kpi-value" data-target="2418">0</span>
+          <span class="kpi-delta up"><i class="fa-solid fa-arrow-trend-up"></i> +8% this week</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-resolved">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Resolved</span>
+          <span class="kpi-value" data-target="1847">0</span>
+          <span class="kpi-delta up"><i class="fa-solid fa-arrow-trend-up"></i> +12% this week</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-progress">
+        <div class="kpi-icon"><i class="fa-solid fa-spinner"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">In Progress</span>
+          <span class="kpi-value" data-target="341">0</span>
+          <span class="kpi-delta neutral"><i class="fa-solid fa-minus"></i> No change</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-pending">
+        <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Pending</span>
+          <span class="kpi-value" data-target="230">0</span>
+          <span class="kpi-delta down"><i class="fa-solid fa-arrow-trend-down"></i> -3% this week</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── CHARTS ROW ──────────────────────────────────────── -->
+    <div class="charts-row">
+
+      <!-- Weekly submissions bar chart -->
+      <div class="chart-card chart-main">
+        <div class="chart-head">
+          <div>
+            <span class="chart-eyebrow">Weekly Activity</span>
+            <h2 class="chart-title">Reports Submitted vs Resolved</h2>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-dot dot-submitted"></span> Submitted
+            <span class="legend-dot dot-resolved" style="margin-left:1rem;"></span> Resolved
+          </div>
+        </div>
+        <div class="bar-chart" id="barChart" aria-label="Weekly reports bar chart">
+          <!-- Bars rendered by JS -->
+        </div>
+        <div class="bar-labels" id="barLabels"></div>
+      </div>
+
+      <!-- Donut — issue breakdown -->
+      <div class="chart-card chart-side">
+        <div class="chart-head">
+          <div>
+            <span class="chart-eyebrow">Issue Breakdown</span>
+            <h2 class="chart-title">By Category</h2>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-track" cx="60" cy="60" r="48"/>
+            <!-- Roads 38% -->
+            <circle class="donut-seg seg-roads"   cx="60" cy="60" r="48"
+              stroke-dasharray="114.4 187.4" stroke-dashoffset="0"/>
+            <!-- Lighting 24% -->
+            <circle class="donut-seg seg-light"   cx="60" cy="60" r="48"
+              stroke-dasharray="72.4 229.4"  stroke-dashoffset="-114.4"/>
+            <!-- Water 21% -->
+            <circle class="donut-seg seg-water"   cx="60" cy="60" r="48"
+              stroke-dasharray="63.3 238.5"  stroke-dashoffset="-186.8"/>
+            <!-- Waste 10% -->
+            <circle class="donut-seg seg-waste"   cx="60" cy="60" r="48"
+              stroke-dasharray="30.2 271.6"  stroke-dashoffset="-250.1"/>
+            <!-- Other 7% -->
+            <circle class="donut-seg seg-other"   cx="60" cy="60" r="48"
+              stroke-dasharray="21.1 280.7"  stroke-dashoffset="-280.3"/>
+          </svg>
+          <div class="donut-center">
+            <span class="donut-total">2,418</span>
+            <span class="donut-label">Total</span>
+          </div>
+        </div>
+        <ul class="donut-legend">
+          <li><span class="dl-dot" style="background:#2acfcf;"></span> Roads &amp; Potholes <strong>38%</strong></li>
+          <li><span class="dl-dot" style="background:#fac775;"></span> Street Lighting <strong>24%</strong></li>
+          <li><span class="dl-dot" style="background:#a78bfa;"></span> Water &amp; Sanitation <strong>21%</strong></li>
+          <li><span class="dl-dot" style="background:#f0957b;"></span> Waste Collection <strong>10%</strong></li>
+          <li><span class="dl-dot" style="background:#6ee7b7;"></span> Other <strong>7%</strong></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ── BOTTOM ROW ──────────────────────────────────────── -->
+    <div class="bottom-row">
+
+      <!-- Recent reports table -->
+      <div class="panel panel-reports">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="fa-solid fa-table-list"></i> Recent Reports</h2>
+          <div class="panel-controls">
+            <div class="filter-chips">
+              <button class="fchip active" data-filter="all">All</button>
+              <button class="fchip" data-filter="pending">Pending</button>
+              <button class="fchip" data-filter="progress">In Progress</button>
+              <button class="fchip" data-filter="resolved">Resolved</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table-glass" id="reportsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Issue</th>
+                <th>Sector</th>
+                <th>Urgency</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTbody">
+              <tr data-status="resolved">
+                <td data-label="ID">#101</td>
+                <td data-label="Issue"><i class="fa-solid fa-droplet"></i>Water Leak</td>
+                <td data-label="Sector">Nyarugenge</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
+                <td data-label="Date">10 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-resolved">&#9679; Resolved</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="progress">
+                <td data-label="ID">#102</td>
+                <td data-label="Issue"><i class="fa-solid fa-lightbulb"></i>Streetlight Out</td>
+                <td data-label="Sector">Remera</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-med">Medium</span></td>
+                <td data-label="Date">9 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-progress">&#8635; In Progress</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="pending">
+                <td data-label="ID">#103</td>
+                <td data-label="Issue"><i class="fa-solid fa-road"></i>Pothole</td>
+                <td data-label="Sector">Kimironko</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-low">Low</span></td>
+                <td data-label="Date">9 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-pending">&#9651; Pending</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="pending">
+                <td data-label="ID">#104</td>
+                <td data-label="Issue"><i class="fa-solid fa-trash"></i>Waste Collection</td>
+                <td data-label="Sector">Kacyiru</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-med">Medium</span></td>
+                <td data-label="Date">8 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-pending">&#9651; Pending</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="progress">
+                <td data-label="ID">#105</td>
+                <td data-label="Issue"><i class="fa-solid fa-bolt"></i>Power Outage</td>
+                <td data-label="Sector">Gikondo</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
+                <td data-label="Date">8 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-progress">&#8635; In Progress</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="resolved">
+                <td data-label="ID">#106</td>
+                <td data-label="Issue"><i class="fa-solid fa-traffic-light"></i>Traffic Light</td>
+                <td data-label="Sector">Kicukiro</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
+                <td data-label="Date">7 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-resolved">&#9679; Resolved</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="pending">
+                <td data-label="ID">#107</td>
+                <td data-label="Issue"><i class="fa-solid fa-road"></i>Broken Pavement</td>
+                <td data-label="Sector">Gasabo</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-low">Low</span></td>
+                <td data-label="Date">7 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-pending">&#9651; Pending</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+              <tr data-status="resolved">
+                <td data-label="ID">#108</td>
+                <td data-label="Issue"><i class="fa-solid fa-droplet"></i>Drainage Blocked</td>
+                <td data-label="Sector">Nyamirambo</td>
+                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
+                <td data-label="Date">6 Jun 2025</td>
+                <td data-label="Status"><span class="status-badge status-resolved">&#9679; Resolved</span></td>
+                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <span class="showing-label" id="showingLabel">Showing 8 of 2,418 reports</span>
+          <div class="pagination">
+            <button class="page-btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-dots">…</span>
+            <button class="page-btn">48</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+
+        <!-- Resolution rate -->
+        <div class="panel panel-rate">
+          <div class="panel-head">
+            <h2 class="panel-title"><i class="fa-solid fa-bullseye"></i> Resolution Rate</h2>
+          </div>
+          <div class="rate-wrap">
+            <div class="rate-ring-wrap">
+              <svg class="rate-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="rate-track" cx="50" cy="50" r="42"/>
+                <circle class="rate-fill" cx="50" cy="50" r="42"
+                  stroke-dasharray="263.9 263.9"
+                  stroke-dashoffset="68.6"
+                  id="rateFill"/>
+              </svg>
+              <div class="rate-center">
+                <span class="rate-pct" id="ratePct">0%</span>
+                <span class="rate-sub">this month</span>
+              </div>
+            </div>
+            <ul class="rate-breakdown">
+              <li>
+                <span class="rb-dot" style="background:#2acfcf;"></span>
+                <span class="rb-label">Resolved</span>
+                <span class="rb-val">76%</span>
+              </li>
+              <li>
+                <span class="rb-dot" style="background:#fac775;"></span>
+                <span class="rb-label">In Progress</span>
+                <span class="rb-val">14%</span>
+              </li>
+              <li>
+                <span class="rb-dot" style="background:#f0957b;"></span>
+                <span class="rb-label">Pending</span>
+                <span class="rb-val">10%</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Top districts -->
+        <div class="panel panel-districts">
+          <div class="panel-head">
+            <h2 class="panel-title"><i class="fa-solid fa-map-pin"></i> Reports by District</h2>
+          </div>
+          <ul class="district-list">
+            <li class="district-item">
+              <div class="di-info">
+                <span class="di-name">Gasabo</span>
+                <span class="di-count">834</span>
+              </div>
+              <div class="di-bar-wrap"><div class="di-bar" style="--pct:100%"></div></div>
+            </li>
+            <li class="district-item">
+              <div class="di-info">
+                <span class="di-name">Kicukiro</span>
+                <span class="di-count">711</span>
+              </div>
+              <div class="di-bar-wrap"><div class="di-bar" style="--pct:85%"></div></div>
+            </li>
+            <li class="district-item">
+              <div class="di-info">
+                <span class="di-name">Nyarugenge</span>
+                <span class="di-count">598</span>
+              </div>
+              <div class="di-bar-wrap"><div class="di-bar" style="--pct:72%"></div></div>
+            </li>
+            <li class="district-item">
+              <div class="di-info">
+                <span class="di-name">Remera</span>
+                <span class="di-count">275</span>
+              </div>
+              <div class="di-bar-wrap"><div class="di-bar" style="--pct:33%"></div></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Active teams -->
+        <div class="panel panel-teams">
+          <div class="panel-head">
+            <h2 class="panel-title"><i class="fa-solid fa-hard-hat"></i> Active Teams</h2>
+            <span class="panel-badge">4 online</span>
+          </div>
+          <ul class="team-list">
+            <li class="team-item">
+              <div class="team-dot dot-online"></div>
+              <div class="team-info">
+                <span class="team-name">Team Alpha</span>
+                <span class="team-task">Water &amp; Sanitation — Gasabo</span>
+              </div>
+              <span class="team-tasks-count">3 jobs</span>
+            </li>
+            <li class="team-item">
+              <div class="team-dot dot-online"></div>
+              <div class="team-info">
+                <span class="team-name">Team Bravo</span>
+                <span class="team-task">Roads — Kicukiro</span>
+              </div>
+              <span class="team-tasks-count">5 jobs</span>
+            </li>
+            <li class="team-item">
+              <div class="team-dot dot-online"></div>
+              <div class="team-info">
+                <span class="team-name">Team Charlie</span>
+                <span class="team-task">Electrical — Remera</span>
+              </div>
+              <span class="team-tasks-count">2 jobs</span>
+            </li>
+            <li class="team-item">
+              <div class="team-dot dot-online"></div>
+              <div class="team-info">
+                <span class="team-name">Team Delta</span>
+                <span class="team-task">Waste — Nyarugenge</span>
+              </div>
+              <span class="team-tasks-count">4 jobs</span>
+            </li>
+            <li class="team-item">
+              <div class="team-dot dot-offline"></div>
+              <div class="team-info">
+                <span class="team-name">Team Echo</span>
+                <span class="team-task">Roads — Kimironko</span>
+              </div>
+              <span class="team-tasks-count">Offline</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+/* ── Date ──────────────────────────────────────────────────── */
+const d = new Date();
+document.getElementById('currentDate').textContent =
+  d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+/* ── Animated KPI counters ─────────────────────────────────── */
+function animateCount(el, target, duration = 1400) {
+  const start = performance.now();
+  const fmt = n => n >= 1000 ? (n/1000).toFixed(1).replace('.0','') + 'k' : Math.round(n).toString();
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 4);
+    el.textContent = fmt(ease * target);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = fmt(target);
+  }
+  requestAnimationFrame(step);
+}
+
+const kpiObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      animateCount(el, +el.dataset.target);
+      kpiObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.kpi-value').forEach(el => kpiObserver.observe(el));
+
+/* ── Resolution rate ring animation ────────────────────────── */
+const rateFill = document.getElementById('rateFill');
+const ratePct  = document.getElementById('ratePct');
+const circumference = 2 * Math.PI * 42; // ≈ 263.9
+const targetRate = 76;
+setTimeout(() => {
+  const offset = circumference * (1 - targetRate / 100);
+  rateFill.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.16,1,0.3,1)';
+  rateFill.style.strokeDashoffset = offset;
+  let current = 0;
+  const rateInterval = setInterval(() => {
+    current += 1;
+    ratePct.textContent = current + '%';
+    if (current >= targetRate) clearInterval(rateInterval);
+  }, 1400 / targetRate);
+}, 400);
+
+/* ── Bar chart ─────────────────────────────────────────────── */
+const weekData = [
+  { day: 'Mon', submitted: 42, resolved: 31 },
+  { day: 'Tue', submitted: 67, resolved: 58 },
+  { day: 'Wed', submitted: 55, resolved: 47 },
+  { day: 'Thu', submitted: 80, resolved: 66 },
+  { day: 'Fri', submitted: 91, resolved: 73 },
+  { day: 'Sat', submitted: 38, resolved: 34 },
+  { day: 'Sun', submitted: 24, resolved: 21 },
+];
+const maxVal = Math.max(...weekData.flatMap(d => [d.submitted, d.resolved]));
+const barChart  = document.getElementById('barChart');
+const barLabels = document.getElementById('barLabels');
+
+weekData.forEach(d => {
+  const group = document.createElement('div');
+  group.className = 'bar-group';
+
+  const subH = (d.submitted / maxVal * 100).toFixed(1);
+  const resH = (d.resolved  / maxVal * 100).toFixed(1);
+
+  group.innerHTML = `
+    <div class="bar-pair">
+      <div class="bar bar-submitted" style="--h:${subH}%" title="${d.submitted} submitted"></div>
+      <div class="bar bar-resolved"  style="--h:${resH}%" title="${d.resolved} resolved"></div>
+    </div>`;
+  barChart.appendChild(group);
+
+  const lbl = document.createElement('span');
+  lbl.className = 'bar-day';
+  lbl.textContent = d.day;
+  barLabels.appendChild(lbl);
+});
+
+/* ── Filter chips ──────────────────────────────────────────── */
+document.querySelectorAll('.fchip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fchip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('#reportsTbody tr').forEach(row => {
+      const show = filter === 'all' || row.dataset.status === filter;
+      row.style.display = show ? '' : 'none';
+    });
+    const visible = document.querySelectorAll('#reportsTbody tr:not([style*="display: none"])').length;
+    document.getElementById('showingLabel').textContent =
+      `Showing ${visible} of 2,418 reports`;
+  });
+});
+
+/* ── Sidebar mobile toggle ─────────────────────────────────── */
+const sidebar  = document.getElementById('sidebar');
+const overlay  = document.getElementById('sidebarOverlay');
+const menuBtn  = document.getElementById('menuToggle');
+const closeBtn = document.getElementById('sidebarClose');
+
+function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('active'); }
+function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
+
+menuBtn.addEventListener('click', openSidebar);
+closeBtn.addEventListener('click', closeSidebar);
+overlay.addEventListener('click', closeSidebar);
+
+/* ── Mobile data-label injection ──────────────────────────── */
+document.querySelectorAll('.table-glass').forEach(table => {
+  const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim());
+  table.querySelectorAll('tbody tr').forEach(row => {
+    Array.from(row.querySelectorAll('td')).forEach((td, i) => {
+      if (headers[i]) td.setAttribute('data-label', headers[i]);
+    });
+  });
+});
+</script>
+</body>
+</html>
