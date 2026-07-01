@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="../../css/admin/dashbaord.css">
 </head>
 <body>
@@ -105,6 +106,7 @@
   <!-- Scrollable content area -->
   <div class="content">
 
+  <div class="view active" id="view-dashboard">
     <!-- ── KPI CARDS ──────────────────────────────────────── -->
     <div class="kpi-grid">
 
@@ -241,78 +243,7 @@
               </tr>
             </thead>
             <tbody id="reportsTbody">
-              <tr data-status="resolved">
-                <td data-label="ID">#101</td>
-                <td data-label="Issue"><i class="fa-solid fa-droplet"></i>Water Leak</td>
-                <td data-label="Sector">Nyarugenge</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
-                <td data-label="Date">10 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-resolved">&#9679; Resolved</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="progress">
-                <td data-label="ID">#102</td>
-                <td data-label="Issue"><i class="fa-solid fa-lightbulb"></i>Streetlight Out</td>
-                <td data-label="Sector">Remera</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-med">Medium</span></td>
-                <td data-label="Date">9 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-progress">&#8635; In Progress</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="pending">
-                <td data-label="ID">#103</td>
-                <td data-label="Issue"><i class="fa-solid fa-road"></i>Pothole</td>
-                <td data-label="Sector">Kimironko</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-low">Low</span></td>
-                <td data-label="Date">9 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-pending">&#9651; Pending</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="pending">
-                <td data-label="ID">#104</td>
-                <td data-label="Issue"><i class="fa-solid fa-trash"></i>Waste Collection</td>
-                <td data-label="Sector">Kacyiru</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-med">Medium</span></td>
-                <td data-label="Date">8 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-pending">&#9651; Pending</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="progress">
-                <td data-label="ID">#105</td>
-                <td data-label="Issue"><i class="fa-solid fa-bolt"></i>Power Outage</td>
-                <td data-label="Sector">Gikondo</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
-                <td data-label="Date">8 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-progress">&#8635; In Progress</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="resolved">
-                <td data-label="ID">#106</td>
-                <td data-label="Issue"><i class="fa-solid fa-traffic-light"></i>Traffic Light</td>
-                <td data-label="Sector">Kicukiro</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
-                <td data-label="Date">7 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-resolved">&#9679; Resolved</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="pending">
-                <td data-label="ID">#107</td>
-                <td data-label="Issue"><i class="fa-solid fa-road"></i>Broken Pavement</td>
-                <td data-label="Sector">Gasabo</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-low">Low</span></td>
-                <td data-label="Date">7 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-pending">&#9651; Pending</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
-              <tr data-status="resolved">
-                <td data-label="ID">#108</td>
-                <td data-label="Issue"><i class="fa-solid fa-droplet"></i>Drainage Blocked</td>
-                <td data-label="Sector">Nyamirambo</td>
-                <td data-label="Urgency"><span class="urgency-tag urgency-high">High</span></td>
-                <td data-label="Date">6 Jun 2025</td>
-                <td data-label="Status"><span class="status-badge status-resolved">&#9679; Resolved</span></td>
-                <td data-label="Action"><button class="action-btn"><i class="fa-solid fa-eye"></i></button></td>
-              </tr>
+              <!-- Rows are rendered by JS from the TICKETS dataset -->
             </tbody>
           </table>
         </div>
@@ -463,129 +394,278 @@
       </div>
     </div>
 
+  </div><!-- /view-dashboard -->
+
+  <!-- ════════════════════════════════════════════════════════
+       REPORTS / QUEUE MANAGEMENT VIEW
+       ════════════════════════════════════════════════════════ -->
+  <div class="view" id="view-reports">
+
+    <div class="queue-filter-panel">
+      <div class="qf-group">
+        <label for="qfType"><i class="fa-solid fa-tags"></i> Infrastructure Type</label>
+        <select id="qfType">
+          <option value="all">All Types</option>
+          <option value="roads">Roads &amp; Potholes</option>
+          <option value="lighting">Street Lighting</option>
+          <option value="water">Water &amp; Sanitation</option>
+          <option value="drainage">Drainage</option>
+          <option value="electricity">Electricity</option>
+          <option value="waste">Waste Collection</option>
+        </select>
+      </div>
+      <div class="qf-group">
+        <label for="qfUrgency"><i class="fa-solid fa-gauge-high"></i> Urgency</label>
+        <select id="qfUrgency">
+          <option value="all">Any Urgency</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="qf-group">
+        <label for="qfCell"><i class="fa-solid fa-location-dot"></i> Sector / Cell</label>
+        <select id="qfCell">
+          <option value="all">All Sectors</option>
+        </select>
+      </div>
+      <button class="qf-clear" id="qfClear"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <div class="queue-layout">
+      <div class="panel panel-queue">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="fa-solid fa-list-check"></i> Ticket Queue</h2>
+          <span class="showing-label" id="queueCount">— tickets</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="table-glass" id="queueTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Issue</th>
+                <th>Sector</th>
+                <th>Urgency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="queueTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel panel-detail" id="detailPanel">
+        <div class="detail-empty" id="detailEmpty">
+          <i class="fa-solid fa-file-lines"></i>
+          <p>Select a ticket from the queue to view full details.</p>
+        </div>
+        <div class="detail-body" id="detailBody" style="display:none;">
+          <div class="detail-head">
+            <span class="detail-id" id="detailId">#000</span>
+            <span class="status-badge" id="detailStatusBadge"></span>
+          </div>
+          <div class="detail-photo" id="detailPhoto">
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <h3 class="detail-issue" id="detailIssue">—</h3>
+          <p class="detail-meta" id="detailMeta">—</p>
+          <p class="detail-desc" id="detailDesc">—</p>
+
+          <div class="detail-section-label"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
+          <ul class="detail-history" id="detailHistory"></ul>
+
+          <button class="btn-manage" id="btnManageTicket">
+            <i class="fa-solid fa-sliders"></i> Assign &amp; Update Status
+          </button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /view-reports -->
+
+  <!-- ════════════════════════════════════════════════════════
+       MAP VIEW
+       ════════════════════════════════════════════════════════ -->
+  <div class="view" id="view-map">
+    <div class="panel panel-map">
+      <div class="panel-head">
+        <h2 class="panel-title"><i class="fa-solid fa-map-location-dot"></i> Kigali — Reported Issues</h2>
+        <div class="map-legend">
+          <span><i class="map-dot" style="background:#2acfcf"></i> Roads</span>
+          <span><i class="map-dot" style="background:#fac775"></i> Lighting</span>
+          <span><i class="map-dot" style="background:#a78bfa"></i> Water</span>
+          <span><i class="map-dot" style="background:#f0957b"></i> Electricity</span>
+          <span><i class="map-dot" style="background:#6ee7b7"></i> Waste/Drainage</span>
+        </div>
+      </div>
+      <div id="kigaliMap" class="map-canvas"></div>
+    </div>
+  </div><!-- /view-map -->
+
+  <!-- ════════════════════════════════════════════════════════
+       REPAIR TEAMS VIEW
+       ════════════════════════════════════════════════════════ -->
+  <div class="view" id="view-teams">
+    <div class="teams-grid" id="teamsGrid"></div>
+  </div><!-- /view-teams -->
+
+  <!-- ════════════════════════════════════════════════════════
+       DISTRICTS VIEW
+       ════════════════════════════════════════════════════════ -->
+  <div class="view" id="view-districts">
+    <div class="panel panel-districts-full">
+      <div class="panel-head">
+        <h2 class="panel-title"><i class="fa-solid fa-building-columns"></i> Districts Overview</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="table-glass">
+          <thead>
+            <tr>
+              <th>District</th>
+              <th>Sectors</th>
+              <th>Total Reports</th>
+              <th>Resolved</th>
+              <th>Pending</th>
+              <th>Avg. Response</th>
+            </tr>
+          </thead>
+          <tbody id="districtsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div><!-- /view-districts -->
+
+  <!-- ════════════════════════════════════════════════════════
+       SETTINGS VIEW
+       ════════════════════════════════════════════════════════ -->
+  <div class="view" id="view-settings">
+    <div class="settings-grid">
+      <div class="panel panel-settings">
+        <div class="panel-head"><h2 class="panel-title"><i class="fa-solid fa-user-shield"></i> Admin Profile</h2></div>
+        <div class="settings-body">
+          <div class="settings-field">
+            <label>Full Name</label>
+            <input type="text" value="Admin Officer">
+          </div>
+          <div class="settings-field">
+            <label>Email Address</label>
+            <input type="email" value="admin@kigalicity.gov.rw">
+          </div>
+          <div class="settings-field">
+            <label>Role</label>
+            <select>
+              <option>Administrator</option>
+              <option>Sector Supervisor</option>
+              <option>Dispatcher</option>
+            </select>
+          </div>
+          <div class="settings-field">
+            <label>Assigned District</label>
+            <select>
+              <option>All Districts</option>
+              <option>Gasabo</option>
+              <option>Kicukiro</option>
+              <option>Nyarugenge</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-settings">
+        <div class="panel-head"><h2 class="panel-title"><i class="fa-solid fa-bell"></i> Notifications</h2></div>
+        <div class="settings-body">
+          <div class="settings-toggle-row">
+            <div>
+              <span class="st-title">New report alerts</span>
+              <span class="st-sub">Notify me the moment a citizen submits a report</span>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+          </div>
+          <div class="settings-toggle-row">
+            <div>
+              <span class="st-title">High-urgency escalations</span>
+              <span class="st-sub">Immediate alert for urgent infrastructure issues</span>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+          </div>
+          <div class="settings-toggle-row">
+            <div>
+              <span class="st-title">Weekly summary email</span>
+              <span class="st-sub">A digest of resolution rates and district activity</span>
+            </div>
+            <label class="switch"><input type="checkbox"><span class="switch-track"></span></label>
+          </div>
+          <div class="settings-toggle-row">
+            <div>
+              <span class="st-title">Team status changes</span>
+              <span class="st-sub">Notify when a repair team goes offline</span>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-settings">
+        <div class="panel-head"><h2 class="panel-title"><i class="fa-solid fa-lock"></i> Security</h2></div>
+        <div class="settings-body">
+          <div class="settings-field">
+            <label>Current Password</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div class="settings-field">
+            <label>New Password</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-new-report settings-save" id="settingsSave">
+        <i class="fa-solid fa-check"></i> <span>Save Changes</span>
+      </button>
+    </div>
+  </div><!-- /view-settings -->
+
   </div><!-- /content -->
 </main>
 
-<script>
-/* ── Date ──────────────────────────────────────────────────── */
-const d = new Date();
-document.getElementById('currentDate').textContent =
-  d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+<!-- ════════════════════════════════════════════════════════
+     WORKFLOW ACTIONS MODAL
+     ════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"><i class="fa-solid fa-sliders"></i> Manage Ticket <span id="modalTicketId">#000</span></h3>
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-field">
+        <label><i class="fa-solid fa-hard-hat"></i> Assign Field Technician</label>
+        <select id="modalAssign">
+          <option value="">Unassigned</option>
+        </select>
+      </div>
 
-/* ── Animated KPI counters ─────────────────────────────────── */
-function animateCount(el, target, duration = 1400) {
-  const start = performance.now();
-  const fmt = n => n >= 1000 ? (n/1000).toFixed(1).replace('.0','') + 'k' : Math.round(n).toString();
-  function step(now) {
-    const p = Math.min((now - start) / duration, 1);
-    const ease = 1 - Math.pow(1 - p, 4);
-    el.textContent = fmt(ease * target);
-    if (p < 1) requestAnimationFrame(step);
-    else el.textContent = fmt(target);
-  }
-  requestAnimationFrame(step);
-}
+      <div class="settings-field">
+        <label><i class="fa-solid fa-list-check"></i> Ticket Status</label>
+        <div class="status-select-group" id="modalStatusGroup">
+          <button type="button" class="status-opt" data-status="pending"><i class="fa-solid fa-clock"></i> Pending</button>
+          <button type="button" class="status-opt" data-status="progress"><i class="fa-solid fa-spinner"></i> In Progress</button>
+          <button type="button" class="status-opt" data-status="resolved"><i class="fa-solid fa-circle-check"></i> Resolved</button>
+        </div>
+      </div>
 
-const kpiObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const el = e.target;
-      animateCount(el, +el.dataset.target);
-      kpiObserver.unobserve(el);
-    }
-  });
-}, { threshold: 0.4 });
-document.querySelectorAll('.kpi-value').forEach(el => kpiObserver.observe(el));
+      <div class="settings-field">
+        <label><i class="fa-solid fa-pen-to-square"></i> Operational Remarks</label>
+        <textarea id="modalRemarks" rows="3" placeholder="Add a note for the field log…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-reset-modal" id="modalCancel">Cancel</button>
+      <button class="btn-new-report" id="modalSave"><i class="fa-solid fa-check"></i> <span>Save Changes</span></button>
+    </div>
+  </div>
+</div>
 
-/* ── Resolution rate ring animation ────────────────────────── */
-const rateFill = document.getElementById('rateFill');
-const ratePct  = document.getElementById('ratePct');
-const circumference = 2 * Math.PI * 42; // ≈ 263.9
-const targetRate = 76;
-setTimeout(() => {
-  const offset = circumference * (1 - targetRate / 100);
-  rateFill.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.16,1,0.3,1)';
-  rateFill.style.strokeDashoffset = offset;
-  let current = 0;
-  const rateInterval = setInterval(() => {
-    current += 1;
-    ratePct.textContent = current + '%';
-    if (current >= targetRate) clearInterval(rateInterval);
-  }, 1400 / targetRate);
-}, 400);
-
-/* ── Bar chart ─────────────────────────────────────────────── */
-const weekData = [
-  { day: 'Mon', submitted: 42, resolved: 31 },
-  { day: 'Tue', submitted: 67, resolved: 58 },
-  { day: 'Wed', submitted: 55, resolved: 47 },
-  { day: 'Thu', submitted: 80, resolved: 66 },
-  { day: 'Fri', submitted: 91, resolved: 73 },
-  { day: 'Sat', submitted: 38, resolved: 34 },
-  { day: 'Sun', submitted: 24, resolved: 21 },
-];
-const maxVal = Math.max(...weekData.flatMap(d => [d.submitted, d.resolved]));
-const barChart  = document.getElementById('barChart');
-const barLabels = document.getElementById('barLabels');
-
-weekData.forEach(d => {
-  const group = document.createElement('div');
-  group.className = 'bar-group';
-
-  const subH = (d.submitted / maxVal * 100).toFixed(1);
-  const resH = (d.resolved  / maxVal * 100).toFixed(1);
-
-  group.innerHTML = `
-    <div class="bar-pair">
-      <div class="bar bar-submitted" style="--h:${subH}%" title="${d.submitted} submitted"></div>
-      <div class="bar bar-resolved"  style="--h:${resH}%" title="${d.resolved} resolved"></div>
-    </div>`;
-  barChart.appendChild(group);
-
-  const lbl = document.createElement('span');
-  lbl.className = 'bar-day';
-  lbl.textContent = d.day;
-  barLabels.appendChild(lbl);
-});
-
-/* ── Filter chips ──────────────────────────────────────────── */
-document.querySelectorAll('.fchip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.fchip').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    document.querySelectorAll('#reportsTbody tr').forEach(row => {
-      const show = filter === 'all' || row.dataset.status === filter;
-      row.style.display = show ? '' : 'none';
-    });
-    const visible = document.querySelectorAll('#reportsTbody tr:not([style*="display: none"])').length;
-    document.getElementById('showingLabel').textContent =
-      `Showing ${visible} of 2,418 reports`;
-  });
-});
-
-/* ── Sidebar mobile toggle ─────────────────────────────────── */
-const sidebar  = document.getElementById('sidebar');
-const overlay  = document.getElementById('sidebarOverlay');
-const menuBtn  = document.getElementById('menuToggle');
-const closeBtn = document.getElementById('sidebarClose');
-
-function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('active'); }
-function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
-
-menuBtn.addEventListener('click', openSidebar);
-closeBtn.addEventListener('click', closeSidebar);
-overlay.addEventListener('click', closeSidebar);
-
-/* ── Mobile data-label injection ──────────────────────────── */
-document.querySelectorAll('.table-glass').forEach(table => {
-  const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim());
-  table.querySelectorAll('tbody tr').forEach(row => {
-    Array.from(row.querySelectorAll('td')).forEach((td, i) => {
-      if (headers[i]) td.setAttribute('data-label', headers[i]);
-    });
-  });
-});
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../scripts/admin-dashboard.js"></script>
 </body>
 </html>

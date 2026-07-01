@@ -158,55 +158,72 @@
       <h2 class="section-title">Live from the Field</h2>
     </div>
 
+<div class="feed-filter-bar reveal">
+  <div class="filter-chips" id="feedFilters">
+    <button class="fchip active" data-filter="all">All</button>
+    <button class="fchip" data-filter="pending">Pending</button>
+    <button class="fchip" data-filter="progress">In Progress</button>
+    <button class="fchip" data-filter="resolved">Resolved</button>
+  </div>
+</div>
+
 <div class="table-wrapper">
-  <table class="table-glass">
+  <table class="table-glass" id="publicFeedTable">
     <thead>
       <tr>
         <th># Report ID</th>
+        <th>Date</th>
         <th>Issue Type</th>
         <th>Sector</th>
         <th>Status</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
+    <tbody id="publicFeedTbody">
+      <tr data-status="resolved">
         <td># 101</td>
+        <td>28 Jun 2026</td>
         <td>Water Leak</td>
         <td>Nyarugenge</td>
         <td><span class="status-badge status-resolved">&#9679; Resolved</span></td>
       </tr>
-      <tr>
+      <tr data-status="progress">
         <td># 102</td>
+        <td>28 Jun 2026</td>
         <td>Streetlight Out</td>
         <td>Remera</td>
         <td><span class="status-badge status-progress">&#8635; In Progress</span></td>
       </tr>
-      <tr>
+      <tr data-status="pending">
         <td># 103</td>
+        <td>27 Jun 2026</td>
         <td>Pothole</td>
         <td>Kimironko</td>
         <td><span class="status-badge status-pending">&#9651; Pending</span></td>
       </tr>
-      <tr>
+      <tr data-status="pending">
         <td># 104</td>
+        <td>27 Jun 2026</td>
         <td>Waste Collection Failure</td>
         <td>Kacyiru</td>
         <td><span class="status-badge status-pending">&#9651; Pending</span></td>
       </tr>
-      <tr>
+      <tr data-status="progress">
         <td># 105</td>
+        <td>26 Jun 2026</td>
         <td>Power Outage</td>
         <td>Gikondo</td>
         <td><span class="status-badge status-progress">&#8635; In Progress</span></td>
       </tr>
-      <tr>
+      <tr data-status="resolved">
         <td># 106</td>
+        <td>25 Jun 2026</td>
         <td>Traffic Light Malfunction</td>
         <td>Kicukiro</td>
         <td><span class="status-badge status-resolved">&#9679; Resolved</span></td>
       </tr>
     </tbody>
   </table>
+  <p class="feed-empty" id="feedEmpty">No reports match this filter yet.</p>
 </div>
 
 
@@ -254,26 +271,6 @@
 
 </div>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
-    if (el.classList.contains('reveal') && el.style.getPropertyValue('--i')) {
-      el.style.transitionDelay = `${parseInt(el.style.getPropertyValue('--i')) * 0.12}s`;
-    }
-    observer.observe(el);
-  });
-  document.querySelectorAll('.table-glass').forEach(function(table) {
-    var headers = Array.from(table.querySelectorAll('thead th'))
-      .map(function(th) { return th.innerText.trim(); });
-    table.querySelectorAll('tbody tr').forEach(function(row) {
-      Array.from(row.querySelectorAll('td')).forEach(function(td, i) {
-        if (headers[i]) td.setAttribute('data-label', headers[i]);
-      });
-    });
-  });
-</script>
+<script src="scripts/home.js"></script>
 </body>
 </html>
