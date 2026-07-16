@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Report — SmartUmuganda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <!-- VIDEO BACKGROUND -->
+    <div class="video-bg">
+      <video autoplay muted loop playsinline>
+        <source src="../../media/video.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="page-content">
+      <section class="auth-section">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h1>Welcome Back</h1>
+            <p>Login or create your SmartUmuganda account</p>
+          </div>
+
+          <!-- Tabs -->
+          <div class="auth-tabs">
+            <button
+              type="button"
+              class="tab-btn active"
+              onclick="showForm('login')"
+            >
+              Login
+            </button>
+
+            <button
+              type="button"
+              class="tab-btn"
+              onclick="showForm('register')"
+            >
+              Register
+            </button>
+          </div>
+
+          <!-- LOGIN -->
+          <form id="loginForm" class="auth-form">
+            <div class="input-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="example@email.com" />
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" placeholder="••••••••" />
+            </div>
+
+            <div class="input-group">
+              <label>Login As</label>
+
+              <select>
+                <option>User</option>
+                <option>Admin</option>
+                <option>Organization</option>
+              </select>
+            </div>
+
+            <button class="auth-btn">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              Login
+            </button>
+          </form>
+
+          <!-- REGISTER -->
+          <form id="registerForm" class="auth-form hidden">
+            <div class="input-group">
+              <label>Full Name</label>
+              <input type="text" />
+            </div>
+
+            <div class="input-group">
+              <label>Email Address</label>
+              <input type="email" />
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" />
+            </div>
+
+            <div class="input-group">
+              <label>Register As</label>
+
+              <select>
+                <option>User</option>
+                <option>Organization</option>
+                <option>Admin</option>
+              </select>
+            </div>
+
+            <button class="auth-btn">
+              <i class="fa-solid fa-user-plus"></i>
+              Create Account
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </body>
+  <script src="../../scripts/auth.js"></script>
+</html>

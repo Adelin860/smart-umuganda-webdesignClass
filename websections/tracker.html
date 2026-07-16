@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishema Portal — SmartUmuganda Ticket Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/tracker.css">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- Background Video Layer -->
+<div class="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="../media/video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="page-content">
+
+  <!-- ── HEADER NAVIGATION ── -->
+  <header>
+    <div class="header-container">
+    <a href="../index.html#reports" class="btn-cta">
+      <i class="fa-solid fa-arrow-left"></i> Back to Feed
+    </a>
+  </div>
+</header>
+
+<main class="content-wrapper">
+
+  <!-- ── TRACKER SEARCH HERO SECTION ── -->
+  <section class="tracker-hero">
+    <span class="hero-eyebrow">Ishema Portal</span>
+    <h1 class="hero-title">Track Your Report<br>In Real-Time</h1>
+    <p class="hero-desc">
+      Input the unique Ticket ID (e.g., <span style="color: var(--c-accent); text-decoration: underline; cursor:pointer;" onclick="fillMockTicket('UMU-2401')">UMU-2401</span> or <span style="color: var(--c-accent); text-decoration: underline; cursor:pointer;" onclick="fillMockTicket('UMU-2403')">UMU-2403</span>) from your submission to see up-to-date verification, dispatch, and final fix progress.
+    </p>
+
+    <!-- Interactive Search Box -->
+    <div class="search-box-container">
+      <form id="trackerSearchForm" class="search-form" onsubmit="handleSearch(event)">
+        <div class="input-icon-wrapper">
+          <i class="fa-solid fa-hashtag"></i>
+          <input type="text" id="ticketIdInput" class="search-input" placeholder="Enter Ticket ID (e.g., UMU-2403)">
+        </div>
+        <button type="submit" class="btn-search">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </form>
+      <div id="searchMessage" class="search-alert-message"></div>
+    </div>
+  </section>
+
+  <!-- ── CITY-WIDE LIVE PERFORMANCE METRICS ── -->
+  <section class="metrics-card">
+    <div class="metrics-header">
+      <div class="metrics-title">
+        <span class="metrics-subtitle"><i class="fa-solid fa-chart-simple"></i> System Diagnostics</span>
+        <h2>Kigali Resolution Progress</h2>
+      </div>
+      <div class="metrics-timestamp">
+        Reporting Cycle: <span>July 2026</span>
+      </div>
+    </div>
+
+    <div class="metrics-grid-layout">
+      <!-- Visual Graphs Panel -->
+      <div class="progress-charts-panel">
+        
+        <!-- Resolved Graph -->
+        <div class="graph-row" onclick="filterStat('resolved')">
+          <div class="graph-label-box">
+            <span class="graph-label-name" style="color: var(--c-green);"><i class="fa-solid fa-circle-check"></i> Done (Resolved)</span>
+            <span class="graph-label-percentage">68% <span>(1,644)</span></span>
+          </div>
+          <div class="progress-container-track">
+            <div class="progress-track-fill" style="width: 68%; background-image: linear-gradient(to right, var(--c-bright), var(--c-green));"></div>
+          </div>
+        </div>
+
+        <!-- Progress Graph -->
+        <div class="graph-row" onclick="filterStat('progress')">
+          <div class="graph-label-box">
+            <span class="graph-label-name" style="color: var(--c-warn);"><i class="fa-solid fa-spinner fa-spin"></i> In Progress</span>
+            <span class="graph-label-percentage">18% <span>(435)</span></span>
+          </div>
+          <div class="progress-container-track">
+            <div class="progress-track-fill" style="width: 18%; background-color: var(--c-warn);"></div>
+          </div>
+        </div>
+
+        <!-- Pending Graph -->
+        <div class="graph-row" onclick="filterStat('pending')">
+          <div class="graph-label-box">
+            <span class="graph-label-name" style="color: var(--c-danger);"><i class="fa-solid fa-clock"></i> Pending Allocation</span>
+            <span class="graph-label-percentage">9% <span>(218)</span></span>
+          </div>
+          <div class="progress-container-track">
+            <div class="progress-track-fill" style="width: 9%; background-color: var(--c-danger);"></div>
+          </div>
+        </div>
+
+        <!-- Delayed Graph -->
+        <div class="graph-row" onclick="filterStat('delayed')">
+          <div class="graph-label-box">
+            <span class="graph-label-name" style="color: var(--c-purple);"><i class="fa-solid fa-triangle-exclamation"></i> Delayed (Awaiting Logistics)</span>
+            <span class="graph-label-percentage">5% <span>(121)</span></span>
+          </div>
+          <div class="progress-container-track">
+            <div class="progress-track-fill" style="width: 5%; background-color: var(--c-purple);"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Stat Cards Summary -->
+      <div class="stats-cards-grid">
+        <div class="stat-card-box">
+          <span class="stat-box-tag">Total Received</span>
+          <span class="stat-box-value">2,418</span>
+        </div>
+        <div class="stat-card-box">
+          <span class="stat-box-tag">Avg Fix Time</span>
+          <span class="stat-box-value stat-box-value-accent">48 hrs</span>
+        </div>
+        <div class="stat-card-box stat-card-box-wide">
+          <span class="stat-box-tag">Active Operations Queue</span>
+          <div class="stat-box-subtitle-wrap">
+            <span class="stat-box-value-large">774</span>
+            <span class="stat-box-subtext">Active Assignments</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DYNAMIC LOOKUP DETAILS SHEET ── -->
+  <section id="trackerResult" class="result-glass-card result-details-section">
+    <!-- Ticket Meta Summary -->
+    <div class="result-ticket-header">
+      <div class="result-header-left">
+        <span class="metrics-subtitle" style="color: var(--c-accent);"><i class="fa-solid fa-shield-halved"></i> Active Incident Record</span>
+        <h3 id="resTopic">Burst Water Supply Pipe</h3>
+        <p id="resSector">Sector: Remera | Category: Water & Sanitation</p>
+      </div>
+      <div class="result-header-right">
+        <span class="result-meta-label">Date Reported</span>
+        <span class="result-meta-value" id="resDate">July 14, 2026</span>
+        <span class="urgency-badge" id="resUrgency">High Priority</span>
+      </div>
+    </div>
+
+    <!-- Stepper Node Progress -->
+    <div class="stepper-timeline" id="stepperTimeline">
+      <!-- Background connector line -->
+      <div class="stepper-connector-line">
+        <div class="stepper-connector-fill" id="connectorFill"></div>
+      </div>
+
+      <!-- Node 1 -->
+      <div class="step-node-item active" id="step-submitted">
+        <div class="step-circle-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <span class="step-title-text">Submitted</span>
+          <span class="step-subtitle-text">Report received</span>
+        </div>
+      </div>
+
+      <!-- Node 2 -->
+      <div class="step-node-item" id="step-verified">
+        <div class="step-circle-icon" id="step-icon-2">2</div>
+        <div>
+          <span class="step-title-text" id="step-title-2">Verified</span>
+          <span class="step-subtitle-text" id="step-sub-2">Assigned to Authority</span>
+        </div>
+      </div>
+
+      <!-- Node 3 -->
+      <div class="step-node-item" id="step-dispatched">
+        <div class="step-circle-icon" id="step-icon-3">3</div>
+        <div>
+          <span class="step-title-text" id="step-title-3">Dispatched</span>
+          <span class="step-subtitle-text" id="step-sub-3">On-site work active</span>
+        </div>
+      </div>
+
+      <!-- Node 4 -->
+      <div class="step-node-item" id="step-resolved">
+        <div class="step-circle-icon" id="step-icon-4">
+          <i class="fa-solid fa-flag-checkered"></i>
+        </div>
+        <div>
+          <span class="step-title-text" id="step-title-4">Resolved</span>
+          <span class="step-subtitle-text" id="step-sub-4">Work completed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details Grid -->
+    <div class="result-details-grid">
+      <div class="details-col-card">
+        <h4>Citizen Complaint Description</h4>
+        <div class="citizen-desc-textbox" id="resDesc">
+          Loading ticket details...
+        </div>
+      </div>
+      <div class="details-col-card">
+        <h4>Live Dispatch Activity Logs</h4>
+        <div class="activity-log-scrollbox">
+          <ul class="activity-log-list" id="resHistory">
+            <!-- Append dynamic timeline lists -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ACCOUNTABILITY COMPARE SLIDERS ── -->
+  <section class="showcase-intro-block" id="completedShowcase">
+    <span class="metrics-subtitle"><i class="fa-solid fa-images"></i> Accountability Gallery</span>
+    <h2 class="hero-title" style="font-size: 2rem;">Completed Interventions</h2>
+    <p class="hero-desc" style="font-size: 1.05rem;">
+      Drag the sliders below to inspect physical evidence of municipal repairs completed directly by RTDA, WASAC, and municipal teams.
+    </p>
+  </section>
+
+  <section class="showcase-slider-grid">
+    
+    <!-- Slider 1 -->
+    <div class="showcase-compare-card">
+      <div class="comparison-container-slider" id="sliderContainer1">
+        <!-- Before layer -->
+        <div style="position: relative; width: 100%; height: 100%;">
+          <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=600&q=80" alt="Before asphalt fix" class="compare-image-layer">
+          <span class="comparison-label-node label-node-before">Before</span>
+        </div>
+        <!-- After layer -->
+        <div class="compare-after-box" id="afterContainer1">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="After asphalt repair" class="compare-image-layer">
+          <span class="comparison-label-node label-node-after">After Fix</span>
+        </div>
+        <!-- Slider Handle -->
+        <div class="slider-bar-handle-item" id="handle1"></div>
+      </div>
+
+      <div class="card-meta-wrap">
+        <div class="comparison-card-meta">
+          <h3>KG 11 Ave Pavement Reconstruction</h3>
+          <p>Intervention by: <strong>RTDA Roadworks Division</strong></p>
+        </div>
+        <span class="showcase-status-tag">Fixed</span>
+      </div>
+    </div>
+
+    <!-- Slider 2 -->
+    <div class="showcase-compare-card">
+      <div class="comparison-container-slider" id="sliderContainer2">
+        <!-- Before layer -->
+        <div style="position: relative; width: 100%; height: 100%;">
+          <img src="https://images.unsplash.com/photo-1542013936693-8848e574047a?auto=format&fit=crop&w=600&q=80" alt="Before culvert leak repair" class="compare-image-layer">
+          <span class="comparison-label-node label-node-before">Before</span>
+        </div>
+        <!-- After layer -->
+        <div class="compare-after-box" id="afterContainer2">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="After culvert repair" class="compare-image-layer">
+          <span class="comparison-label-node label-node-after">After Fix</span>
+        </div>
+        <!-- Slider Handle -->
+        <div class="slider-bar-handle-item" id="handle2"></div>
+      </div>
+
+      <div class="card-meta-wrap">
+        <div class="comparison-card-meta">
+          <h3>Nyarugenge Culvert & Pipe Sealing</h3>
+          <p>Intervention by: <strong>WASAC Utilities Crew</strong></p>
+        </div>
+        <span class="showcase-status-tag">Fixed</span>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+  <footer>
+    <div class="footer-container">
+      <a href="index.html" class="footer-logo">SmartUmuganda</a>
+      <p>&copy; 2026 SmartUmuganda Kigali. Together for a Sustainable, Clean, and Safe City.</p>
+      <div class="footer-links">
+        <a href="dashboard.html">Admin Login</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../scripts/tracker.js"></script>
+</body>
+</html>
