@@ -26,94 +26,128 @@
 
     <div class="page-content">
       <section class="auth-section">
-        <div class="auth-card">
-          <div class="auth-header">
-            <h1>Welcome Back</h1>
-            <p>Login or create your SmartUmuganda account</p>
+        <div class="auth-grid">
+
+          <!-- ── LEFT: FORM ── -->
+          <div class="auth-card">
+            <div class="auth-header">
+              <a href="../../index.html" class="auth-logo">
+                <i class="fa-solid fa-city"></i>
+                Smart<span>Umuganda</span>
+              </a>
+              <h1>Welcome Back</h1>
+              <p>Login or create your SmartUmuganda account</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+              <button
+                type="button"
+                class="tab-btn active"
+                onclick="showForm('login')"
+              >
+                Login
+              </button>
+
+              <button
+                type="button"
+                class="tab-btn"
+                onclick="showForm('register')"
+              >
+                Register
+              </button>
+            </div>
+
+            <!-- Inline alert for demo login feedback -->
+            <div id="authAlert" class="auth-alert hidden"></div>
+
+            <!-- LOGIN -->
+            <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+              <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="example@email.com" required />
+              </div>
+
+              <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required />
+              </div>
+
+              <div class="input-group">
+                <label>Login As</label>
+                <select id="loginRole">
+
+                  <option value="admin">Admin</option>
+                  <option value="organization">Organization</option>
+                </select>
+              </div>
+
+              <button class="auth-btn" type="submit">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+              </button>
+
+              <!-- Demo credentials helper -->
+              <button type="button" class="demo-toggle" onclick="toggleDemoPanel()">
+                <i class="fa-solid fa-circle-info"></i> Demo accounts
+              </button>
+              <div id="demoPanel" class="demo-panel hidden"></div>
+            </form>
+
+            <!-- REGISTER -->
+            <form id="registerForm" class="auth-form hidden">
+              <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" />
+              </div>
+
+              <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" />
+              </div>
+
+              <div class="input-group">
+                <label>Password</label>
+                <input type="password" />
+              </div>
+
+              <div class="input-group">
+                <label>Register As</label>
+
+                <select>
+                  <option>User</option>
+                  <option>Organization</option>
+                  <option>Admin</option>
+                </select>
+              </div>
+
+              <button class="auth-btn" type="submit">
+                <i class="fa-solid fa-user-plus"></i>
+                Create Account
+              </button>
+            </form>
           </div>
 
-          <!-- Tabs -->
-          <div class="auth-tabs">
-            <button
-              type="button"
-              class="tab-btn active"
-              onclick="showForm('login')"
-            >
-              Login
-            </button>
-
-            <button
-              type="button"
-              class="tab-btn"
-              onclick="showForm('register')"
-            >
-              Register
-            </button>
+          <!-- ── RIGHT: MARKETING PANEL (hidden on mobile) ── -->
+          <div class="auth-visual">
+            <span class="section-tag"><i class="fa-solid fa-city"></i> City of Kigali</span>
+            <h2>One Account.<br><em>Every District.</em></h2>
+            <p>
+              Sign in to track your reports, follow repair progress in real time, and stay
+              connected with the teams keeping Kigali running — roads, water, lighting,
+              and sanitation, all in one place.
+            </p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-check"></i> Track every report from submission to fix</li>
+              <li><i class="fa-solid fa-check"></i> Get notified the moment status changes</li>
+              <li><i class="fa-solid fa-check"></i> Organizations can manage assigned tickets</li>
+              <li><i class="fa-solid fa-check"></i> Admins see city-wide performance data</li>
+            </ul>
           </div>
 
-          <!-- LOGIN -->
-          <form id="loginForm" class="auth-form">
-            <div class="input-group">
-              <label>Email Address</label>
-              <input type="email" placeholder="example@email.com" />
-            </div>
-
-            <div class="input-group">
-              <label>Password</label>
-              <input type="password" placeholder="••••••••" />
-            </div>
-
-            <div class="input-group">
-              <label>Login As</label>
-
-              <select>
-                <option>User</option>
-                <option>Admin</option>
-                <option>Organization</option>
-              </select>
-            </div>
-
-            <button class="auth-btn">
-              <i class="fa-solid fa-right-to-bracket"></i>
-              Login
-            </button>
-          </form>
-
-          <!-- REGISTER -->
-          <form id="registerForm" class="auth-form hidden">
-            <div class="input-group">
-              <label>Full Name</label>
-              <input type="text" />
-            </div>
-
-            <div class="input-group">
-              <label>Email Address</label>
-              <input type="email" />
-            </div>
-
-            <div class="input-group">
-              <label>Password</label>
-              <input type="password" />
-            </div>
-
-            <div class="input-group">
-              <label>Register As</label>
-
-              <select>
-                <option>User</option>
-                <option>Organization</option>
-                <option>Admin</option>
-              </select>
-            </div>
-
-            <button class="auth-btn">
-              <i class="fa-solid fa-user-plus"></i>
-              Create Account
-            </button>
-          </form>
         </div>
       </section>
     </div>
   </body>
-  <script src="../../scripts/auth.js"></script>
+  <script src="../../scripts/auth/auth.js"></script>
 </html>

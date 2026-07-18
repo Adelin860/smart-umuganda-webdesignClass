@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartUmuganda — Organization Task Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../css/organization/organization.css">
+
+
+</head>
+<body>
+<div class="noise"></div>
+<div id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="#" class="nav-logo"><i class="fa-solid fa-hands-holding-circle"></i> Smart<span>Umuganda</span></a>
+    <button class="sidebar-close" id="sidebarClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="sidebar-section-label">Organization</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-view="overview"><i class="fa-solid fa-chart-simple"></i> Overview</a>
+    <a href="#" class="nav-item" data-view="tasks"><i class="fa-solid fa-list-check"></i> My Tasks <span class="nav-badge" id="pendingBadge">0</span></a>
+    <a href="#" class="nav-item" data-view="calendar"><i class="fa-regular fa-calendar"></i> Deadlines</a>
+    <a href="#" class="nav-item" data-view="team"><i class="fa-solid fa-people-group"></i> Team Workload</a>
+  </nav>
+
+  <div class="sidebar-section-label">Account</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item"><i class="fa-solid fa-file-lines"></i> Reports</a>
+    <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="admin-avatar">
+      <div class="avatar-ring"><i class="fa-solid fa-building"></i></div>
+      <div class="avatar-info">
+        <span class="avatar-name">Kigali Green Corps</span>
+        <span class="avatar-role">Partner Organization</span>
+      </div>
+    </div>
+    <button class="action-btn" title="Log out"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+  </div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="page-title-wrap">
+        <span class="page-title" id="pageTitle">Overview</span>
+        <span class="page-date" id="todayDate">Saturday, July 18, 2026</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" title="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-dot"></span></button>
+      <button class="topbar-btn" title="Messages"><i class="fa-regular fa-envelope"></i></button>
+      <button class="btn-new-report" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════════ VIEW: OVERVIEW ══════════════ -->
+    <div class="view active" id="view-overview">
+
+      <section class="kpi-grid">
+        <div class="kpi-card kpi-total kpi-clickable" data-jump="tasks" data-status="all">
+          <div class="kpi-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-label">Assigned Tasks</span>
+            <span class="kpi-value" id="kpiTotal">0</span>
+            <span class="kpi-delta neutral"><i class="fa-solid fa-calendar-days"></i> This Umuganda cycle</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-resolved kpi-clickable" data-jump="tasks" data-status="resolved">
+          <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-label">Completed</span>
+            <span class="kpi-value" id="kpiCompleted">0</span>
+            <span class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> +2 vs last cycle</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-progress kpi-clickable" data-jump="tasks" data-status="progress">
+          <div class="kpi-icon"><i class="fa-solid fa-person-digging"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-label">In Progress</span>
+            <span class="kpi-value" id="kpiProgress">0</span>
+            <span class="kpi-delta neutral"><i class="fa-solid fa-clock"></i> On schedule</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-pending kpi-clickable" data-jump="tasks" data-status="pending">
+          <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-label">Pending / Overdue</span>
+            <span class="kpi-value" id="kpiPending">0</span>
+            <span class="kpi-delta down"><i class="fa-solid fa-arrow-down"></i> Needs attention</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <span class="chart-eyebrow">Weekly Trend</span>
+              <span class="chart-title">Tasks Assigned vs. Completed</span>
+            </div>
+            <div class="chart-legend">
+              <span><span class="legend-dot dot-assigned"></span>Assigned</span>
+              <span><span class="legend-dot dot-completed"></span>Completed</span>
+            </div>
+          </div>
+          <div class="bar-chart" id="barChart"></div>
+          <div class="bar-labels" id="barLabels"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <span class="chart-eyebrow">Status Split</span>
+              <span class="chart-title">Current Task Breakdown</span>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 140 140">
+              <circle class="donut-track" cx="70" cy="70" r="54"></circle>
+              <circle class="donut-seg" id="segCompleted" cx="70" cy="70" r="54" stroke="#6ee7b7"></circle>
+              <circle class="donut-seg" id="segProgress"  cx="70" cy="70" r="54" stroke="#fac775"></circle>
+              <circle class="donut-seg" id="segPending"   cx="70" cy="70" r="54" stroke="#f0957b"></circle>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-total" id="donutTotal">0</span>
+              <span class="donut-label">Total Tasks</span>
+            </div>
+          </div>
+          <ul class="donut-legend">
+            <li><span class="dl-dot" style="background:#6ee7b7"></span>Completed <strong id="legCompleted">0</strong></li>
+            <li><span class="dl-dot" style="background:#fac775"></span>In Progress <strong id="legProgress">0</strong></li>
+            <li><span class="dl-dot" style="background:#f0957b"></span>Pending <strong id="legPending">0</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bottom-row">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><i class="fa-solid fa-list-check"></i> Recent Tasks</span>
+            <button class="fchip" id="viewAllTasksBtn">View all →</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="table-glass">
+              <colgroup>
+                <col style="width:16%"><col style="width:44%"><col style="width:20%"><col style="width:20%">
+              </colgroup>
+              <thead><tr><th>ID</th><th>Task</th><th>Sector</th><th>Status</th></tr></thead>
+              <tbody id="recentTaskBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><i class="fa-regular fa-calendar-check"></i> Next Up</span>
+          </div>
+          <ul class="deadline-list" id="deadlineListMini"></ul>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ══════════════ VIEW: MY TASKS ══════════════ -->
+    <div class="view" id="view-tasks">
+
+      <section class="queue-filter-panel">
+        <div class="qf-group">
+          <label><i class="fa-solid fa-filter"></i> Status</label>
+          <select id="filterStatus">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="progress">In Progress</option>
+            <option value="resolved">Completed</option>
+          </select>
+        </div>
+        <div class="qf-group">
+          <label><i class="fa-solid fa-bolt"></i> Priority</label>
+          <select id="filterUrgency">
+            <option value="all">All priorities</option>
+            <option value="high">High</option>
+            <option value="med">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="qf-group">
+          <label><i class="fa-solid fa-map-pin"></i> Sector</label>
+          <select id="filterSector">
+            <option value="all">All sectors</option>
+            <option value="Kimisagara">Kimisagara</option>
+            <option value="Nyamirambo">Nyamirambo</option>
+            <option value="Gisozi">Gisozi</option>
+            <option value="Remera">Remera</option>
+            <option value="Kacyiru">Kacyiru</option>
+          </select>
+        </div>
+        <button class="qf-clear" id="clearFilters"><i class="fa-solid fa-arrow-rotate-left"></i> Clear</button>
+      </section>
+
+      <div class="panel panel-queue">
+        <div class="panel-head">
+          <span class="panel-title"><i class="fa-solid fa-list-check"></i> My Task Queue</span>
+          <span class="panel-badge" id="taskCountBadge">0 tasks</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="table-glass tasks-table">
+            <colgroup>
+              <col class="col-id"><col class="col-task"><col class="col-sector"><col class="col-deadline">
+              <col class="col-priority"><col class="col-progress"><col class="col-status"><col class="col-action">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Task</th>
+                <th>Sector</th>
+                <th>Deadline</th>
+                <th>Priority</th>
+                <th>Progress</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════ VIEW: DEADLINES ══════════════ -->
+    <div class="view" id="view-calendar">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title"><i class="fa-regular fa-calendar-check"></i> All Upcoming Deadlines</span>
+          <span class="panel-badge" id="deadlineCountBadge">0</span>
+        </div>
+        <p class="panel-sub">Every task not yet marked complete, ordered by how soon it's due.</p>
+        <ul class="deadline-list" id="deadlineListFull"></ul>
+      </div>
+    </div>
+
+    <!-- ══════════════ VIEW: TEAM WORKLOAD ══════════════ -->
+    <div class="view" id="view-team">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title"><i class="fa-solid fa-people-group"></i> Team Workload</span>
+          <span class="panel-badge" id="memberCountBadge">0 members</span>
+        </div>
+        <p class="panel-sub">Current task load per team member this Umuganda cycle.</p>
+        <div class="teams-grid" id="teamsGrid"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../../scripts/organization/organization-dashboard.js"></script>
+</body>
+</html>
